@@ -1,4 +1,4 @@
-# Josler for Moodle (local_josler)
+# Josler (local_josler)
 
 This plugin connects a Moodle site to Josler, a platform for journal clubs in medical education.
 
