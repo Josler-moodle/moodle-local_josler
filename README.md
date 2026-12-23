@@ -9,7 +9,12 @@ The plugin is a thin connector. It sets up one site-level LTI 1.3 external tool 
 ## What you need
 
 - Moodle 4.5, 5.0, 5.1, 5.2 or 5.3.
-- A **Josler organization account**. An administrator of your organization makes a *Partner API client* in Josler (Settings > Partner API Clients) with the scope `lms.connect`. Josler shows the client ID and the client secret once.
+- A **Josler organization account**. An administrator of your organization registers a *Partner API client* in Josler (Settings > Partner API Clients > Register client) with these choices:
+  - type **Live** (not Sandbox; this cannot be changed after the client is created),
+  - sign-in method **Client secret**,
+  - scope **Connect an LMS (Moodle plugin)** (`lms.connect`); no other scope is needed.
+
+  Josler shows the client ID and the client secret once, when the client is saved.
 - The Moodle activity **External tool** must be enabled (it is enabled by default).
 - The Moodle server must be able to reach `https://joslerapi.journalclub.net` over HTTPS (port 443).
 - The Moodle site itself must use HTTPS.
@@ -83,7 +88,8 @@ Open *Site administration > Plugins > Plugins overview* and uninstall **Josler**
 | Message | What to do |
 |---|---|
 | The client ID or the secret is wrong, or the client was revoked in Josler. | Check both values. Make a new client in Josler when the secret is lost. |
-| This client may not connect an LMS. | Add the scope `lms.connect` to the client in Josler. |
+| This client may not connect an LMS. | Add the scope "Connect an LMS (Moodle plugin)" (`lms.connect`) to the client in Josler. |
+| This is a sandbox client: nothing will be saved in Josler. | The client was registered as "Sandbox". Register a new client as "Live" and enter its client ID and secret. |
 | This Moodle site is already connected to another Josler organization. | Disconnect it there first, or contact Josler support. |
 | The address must be HTTPS and reachable from this server. | Check the address. Check *Site administration > General > Security > HTTP security*: the host must not be blocked and the port must be allowed. Check that the server trusts the certificate. |
 | Josler did not answer. | Check that the Moodle server can reach the Josler API, then try again. |
