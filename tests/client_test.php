@@ -27,6 +27,8 @@ namespace local_josler;
 use local_josler\api\api_exception;
 use local_josler\api\client;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(client::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(api_exception::class)]
 /**
  * Tests of the client for the Josler Partner API.
  *
@@ -36,8 +38,6 @@ use local_josler\api\client;
  * @covers     \local_josler\api\client
  * @covers     \local_josler\api\api_exception
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(client::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(api_exception::class)]
 final class client_test extends \advanced_testcase {
     /** @var string Base address used in the tests. Nothing is ever sent to it. */
     private const BASEURL = 'https://josler.example';

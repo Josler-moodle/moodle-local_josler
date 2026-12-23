@@ -33,6 +33,11 @@ use local_josler\local\connection;
 use local_josler\local\lti_tool;
 use local_josler\task\check_connection;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(connection::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(config::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(connection_established::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(connection_failed::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(check_connection::class)]
 /**
  * Tests of the connection to Josler: test, connect, disconnect, hourly check, upgrade and uninstall.
  *
@@ -45,11 +50,6 @@ use local_josler\task\check_connection;
  * @covers     \local_josler\event\connection_failed
  * @covers     \local_josler\task\check_connection
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(connection::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(config::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(connection_established::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(connection_failed::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(check_connection::class)]
 final class connection_test extends \advanced_testcase {
     /** @var string Address of the Josler API in the tests. Nothing is ever sent to it. */
     private const API = 'https://josler.example/api/lti';

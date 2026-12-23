@@ -27,6 +27,7 @@ namespace local_josler;
 use local_josler\api\api_exception;
 use local_josler\local\lti_tool;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(lti_tool::class)]
 /**
  * Tests of the Josler External tool.
  *
@@ -35,7 +36,6 @@ use local_josler\local\lti_tool;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_josler\local\lti_tool
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(lti_tool::class)]
 final class lti_tool_test extends \advanced_testcase {
     /** @var string Address of the Josler API in the tests. */
     private const API = 'https://josler.example/api/lti';
