@@ -1,0 +1,136 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_josler/status
+
+    The status of the Josler connection, with the buttons to test, connect and disconnect.
+
+    Classes required for JS:
+    * none
+
+    Data attributes required for JS:
+    * none
+
+    Context variables required for this template:
+    * statelabel - string, the state of the connection in words
+    * stateclass - string, the colour classes of the state badge
+    * notconfigured - bool, true when the client ID or the client secret is missing
+    * settingsurl - string, address of the settings page, empty when the user may not open it
+    * ltidisabled - bool, true when the External tool activity is disabled on the site
+    * toolmissing - bool, true when the site is connected but the External tool is gone
+    * environment - string, name of the chosen environment
+    * apiurl - string, address of the Josler API
+    * organization - string, name of the connected Josler organization, empty when not connected
+    * hastool - bool, true when the External tool exists
+    * toolname - string, name of the External tool (already formatted)
+    * toolclientid - string, LTI client ID of the External tool
+    * tooldeploymentid - string, LTI deployment ID of the External tool
+    * toolactivities - int, number of activities that use the External tool
+    * lastcheck - string, time of the last test, connect, disconnect or hourly check
+    * lastresult - string, result of that check in words, empty when there was none
+    * buttons - array of contexts for the template core/single_button
+
+    Example context (json):
+    {
+        "statelabel": "Connected",
+        "stateclass": "bg-success text-white",
+        "notconfigured": false,
+        "settingsurl": "",
+        "ltidisabled": false,
+        "toolmissing": false,
+        "environment": "Production",
+        "apiurl": "https://joslerapi.journalclub.net",
+        "organization": "City Hospital",
+        "hastool": true,
+        "toolname": "Josler",
+        "toolclientid": "AbCdEf123456789",
+        "tooldeploymentid": "7",
+        "toolactivities": 3,
+        "lastcheck": "Wednesday, 23 December 2026, 10:00 AM",
+        "lastresult": "The connection works.",
+        "buttons": [
+            {
+                "method": "post",
+                "url": "#",
+                "id": "single_button_test",
+                "type": "secondary",
+                "label": "Test connection",
+                "classes": "singlebutton",
+                "params": [
+                    {"name": "action", "value": "test"},
+                    {"name": "sesskey", "value": "abcdefghij"}
+                ]
+            },
+            {
+                "method": "post",
+                "url": "#",
+                "id": "single_button_disconnect",
+                "type": "secondary",
+                "label": "Disconnect",
+                "classes": "singlebutton",
+                "params": [
+                    {"name": "action", "value": "disconnect"},
+                    {"name": "sesskey", "value": "abcdefghij"}
+                ]
+            }
+        ]
+    }
+}}
+<div class="local_josler_status">
+    <p>{{#str}} connectionintro, local_josler {{/str}}</p>
+    {{#notconfigured}}
+        <div class="alert alert-info">
+            {{#str}} errornotconfigured, local_josler {{/str}}
+            {{#settingsurl}}
+                <a href="{{settingsurl}}">{{#str}} settings, local_josler {{/str}}</a>
+            {{/settingsurl}}
+        </div>
+    {{/notconfigured}}
+    {{#ltidisabled}}
+        <div class="alert alert-warning">{{#str}} ltidisabled, local_josler {{/str}}</div>
+    {{/ltidisabled}}
+    {{#toolmissing}}
+        <div class="alert alert-warning">{{#str}} errortoolmissing, local_josler {{/str}}</div>
+    {{/toolmissing}}
+    <dl class="row">
+        <dt class="col-sm-3">{{#str}} state, local_josler {{/str}}</dt>
+        <dd class="col-sm-9"><span class="badge {{stateclass}}">{{statelabel}}</span></dd>
+        <dt class="col-sm-3">{{#str}} environment, local_josler {{/str}}</dt>
+        <dd class="col-sm-9">{{environment}}{{#apiurl}} ({{apiurl}}){{/apiurl}}</dd>
+        {{#organization}}
+            <dt class="col-sm-3">{{#str}} organization, local_josler {{/str}}</dt>
+            <dd class="col-sm-9">{{organization}}</dd>
+        {{/organization}}
+        {{#hastool}}
+            <dt class="col-sm-3">{{#str}} externaltool, local_josler {{/str}}</dt>
+            <dd class="col-sm-9">{{{toolname}}}</dd>
+            <dt class="col-sm-3">{{#str}} toolclientid, local_josler {{/str}}</dt>
+            <dd class="col-sm-9">{{toolclientid}}</dd>
+            <dt class="col-sm-3">{{#str}} tooldeploymentid, local_josler {{/str}}</dt>
+            <dd class="col-sm-9">{{tooldeploymentid}}</dd>
+            <dt class="col-sm-3">{{#str}} toolactivities, local_josler {{/str}}</dt>
+            <dd class="col-sm-9">{{toolactivities}}</dd>
+        {{/hastool}}
+        <dt class="col-sm-3">{{#str}} lastcheck, local_josler {{/str}}</dt>
+        <dd class="col-sm-9">{{lastcheck}}{{#lastresult}}: {{lastresult}}{{/lastresult}}</dd>
+    </dl>
+    <div class="local_josler_buttons">
+        {{#buttons}}
+            {{> core/single_button }}
+        {{/buttons}}
+    </div>
+</div>
