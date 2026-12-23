@@ -1,0 +1,16 @@
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Tools
+/node_modules/
+/vendor/
+/.phpunit.result.cache
+/phpunit.xml
+/behat.yml
+
+# Packages
+*.zip
