@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="Josler">
+  <rect x="1" y="1" width="22" height="22" rx="5" fill="#0b6e6e"/>
+  <path d="M14 6v8.2a3.8 3.8 0 0 1-7.6 0" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="17.2" cy="17.4" r="1.6" fill="#ffffff"/>
+</svg>
